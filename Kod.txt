@@ -1,0 +1,72 @@
+create database bakkal;
+go
+use bakkal;
+go
+
+create table müsteri(
+müsteri_id int primary key,
+müsteri_adi varchar(10),
+müsteri_soyadi varchar(10),
+ürün_id int,
+müsteri_tel_no float,
+borc_id int);
+
+
+create table ürünler(
+ürün_id int primary key,
+ürün_adi varchar (20),
+ürün_fiyatı money,
+stok_id int,
+stok_adet int,
+kategori_id int);
+
+create table siparisler(
+siparis_id int primary key,
+musteri_id int,
+siparis_tarih date);
+
+create table bakkal(
+bakkal_id int primary key,
+stok_adet float,
+toptanci_id int,
+bakkal_adresi nchar);
+
+create table toptanci(
+toptanci_id int primary key,
+toptanci_firma_id int,
+toptanci_telefon float,
+siparis_id int,
+ürün_fiyatı money,
+stok_adet float,
+toptanci_adres nchar);
+
+create table kategori(
+kategori_id int primary key,
+kategori_adi varchar,
+siparis_id int,
+kdv_orani float);
+
+create table borc(
+borc_id int primary key,
+müsteri_id int,
+miktar int);
+
+create table stok(
+stok_id int primary key,
+stok_adet int);
+
+ go
+ use bakkal
+ go
+ insert into müsteri(müsteri_id, müsteri_soyadi) values (1. 'Ali', 'A');
+ insert into müsteri(müsteri_id, müsteri_soyadi) values (2. 'Zeynep' 'B');
+ insert into müsteri(müsteri_id, müsteri_soyadi) values (3. 'Ahmet' 'C');
+ insert into müsteri(müsteri_id, müsteri_soyadi) values (4. 'Özlem', 'C');
+ insert into müsteri(müsteri_id, müsteri_soyadi) values (5. 'Atakan' 'D');
+
+UPDATE müsteri
+SET müsteri_adi =5
+WHERE müsteri_id=2
+
+delete from müsteri 2
+where müsteri_id 3
